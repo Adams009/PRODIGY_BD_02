@@ -13,10 +13,10 @@ import readRouter from './routes/read-user.js'
 import updateRouter from './routes/update-user.js'
 import deleteRouter from './routes/delete-user.js'
 
-app.use('/create-user', createRouter)
-app.use('/read-user', readRouter)
-app.use('/update-user', updateRouter)
-app.use('/delete-user', deleteRouter)
+app.use('/register', createRouter)
+app.use('/profile', readRouter)
+app.use('/profile/update', updateRouter)
+app.use('/profile/delete', deleteRouter)
 
 
 const PORT = ENV.PORT
