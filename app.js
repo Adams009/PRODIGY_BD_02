@@ -2,6 +2,8 @@ import express from 'express'
 import connectDB from './config/mongoose-config.js'
 import ENV from './config/env-config.js'
 
+import { swaggerUi, swaggerSpec } from "./config/swagger-config.js";
+
 const app = express()
 
 connectDB();
@@ -18,6 +20,7 @@ app.use('/profile', readRouter)
 app.use('/profile/update', updateRouter)
 app.use('/profile/delete', deleteRouter)
 
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 const PORT = ENV.PORT
 
